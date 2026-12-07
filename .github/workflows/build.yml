@@ -1,0 +1,26 @@
+name: Compilar Polvo (Mac)
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  mac:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Compilar
+        run: |
+          cmake -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_OSX_ARCHITECTURES="arm64;x86_64"
+          cmake --build build --config Release
+
+      - name: Comprimir VST3
+        run: |
+          VST=$(find build -name "Polvo.vst3" -type d | head -1)
+          ditto -c -k --keepParent "$VST" Polvo-mac-vst3.zip
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Polvo-mac-vst3
+          path: Polvo-mac-vst3.zip
