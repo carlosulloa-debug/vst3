@@ -20,7 +20,7 @@ juce_add_plugin(Polvo
     COPY_PLUGIN_AFTER_BUILD TRUE)
 
 target_sources(Polvo PRIVATE
-    Source/PluginProcessor.cpp)
+    PluginProcessor.cpp)
 
 target_compile_definitions(Polvo PUBLIC
     JUCE_WEB_BROWSER=0
